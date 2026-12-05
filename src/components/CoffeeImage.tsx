@@ -17,11 +17,12 @@ export function CoffeeImage({
   priority?: boolean;
 }) {
   const asset = images[name];
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <Image
-        src={asset.src}
+        src={`${basePath}${asset.src}`}
         alt={alt}
         fill
         sizes={sizes}
